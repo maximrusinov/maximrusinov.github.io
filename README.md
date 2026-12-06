@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lab Report Scanner – 16 markers</title>
+  <title>Lab Report Scanner – 17 markers</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
@@ -58,7 +58,7 @@
     <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3.5">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-base font-bold">2. Results</h2>
-        <span id="found" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Found: 0 / 16</span>
+        <span id="found" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Found: 0 / 17</span>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="rounded-xl p-2.5 bg-emerald-50 border border-emerald-200"><div id="cOk" class="text-xl font-extrabold text-emerald-700">0</div><div class="text-[11px] font-bold uppercase text-emerald-800">OK</div></div>
@@ -66,7 +66,7 @@
         <div class="rounded-xl p-2.5 bg-amber-50 border border-amber-200"><div id="cWarn" class="text-xl font-extrabold text-amber-700">0</div><div class="text-[11px] font-bold uppercase text-amber-800">Borderline</div></div>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <button type="button" data-f="all" class="tab min-h-[42px] rounded-xl text-xs font-bold px-3 py-2 bg-blue-600 text-white">All (16)</button>
+        <button type="button" data-f="all" class="tab min-h-[42px] rounded-xl text-xs font-bold px-3 py-2 bg-blue-600 text-white">All (17)</button>
         <button type="button" data-f="abn" class="tab min-h-[42px] rounded-xl text-xs font-bold px-3 py-2 bg-slate-100 text-slate-700">Out of range (<span id="tAbn">0</span>)</button>
         <button type="button" data-f="ok" class="tab min-h-[42px] rounded-xl text-xs font-bold px-3 py-2 bg-slate-100 text-slate-700">OK (<span id="tOk">0</span>)</button>
       </div>
@@ -183,7 +183,7 @@ function parseRamusFlat(rawText) {
   return [];
 }
 
-/* ---- the 16 markers: aliases are normalised (lower case, no spaces . - _) ---- */
+/* ---- the 17 markers: aliases are normalised (lower case, no spaces . - _) ---- */
 const PARAM_GROUPS = [
   { title: '1. Червена кръвна редица', items: [
     { key: 'WBC', n: 1, code: 'WBC', name: 'Левкоцити', unit: 'G/L', min: 5, max: 8, low: 'дисфункция на костния мозък или хронична инфекция', high: 'активна инфекция', rule: '5–8: ок | <5: дисфункция на КМ / хрон. инфекция | >8: активна инфекция', al: ['wbc', 'wbccount', 'wbcabscount', 'левкоцити'] },
